@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXO STORE</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0b1220;
+color:white;
+}
+
+header{
+background:#111827;
+padding:15px;
+text-align:center;
+font-size:24px;
+font-weight:bold;
+color:#06b6d4;
+}
+
+.hero{
+padding:25px;
+text-align:center;
+background:linear-gradient(45deg,#7c3aed,#06b6d4);
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+padding:20px;
+}
+
+.card{
+background:#1f2937;
+padding:15px;
+border-radius:10px;
+text-align:center;
+}
+
+button{
+background:#06b6d4;
+border:none;
+padding:10px;
+width:100%;
+color:white;
+margin-top:10px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.cart{
+position:fixed;
+right:10px;
+bottom:10px;
+background:#111827;
+padding:10px;
+width:260px;
+border-radius:10px;
+}
+
+.checkout{
+background:#22c55e;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>⚡ NEXO STORE</header>
+
+<div class="hero">
+<h2>Welcome to NEXO STORE</h2>
+<p>All in One Online Shopping Platform</p>
+</div>
+
+<div class="products">
+
+<div class="card">
+<h3>Smart Phone</h3>
+<p>PKR 25000</p>
+<button onclick="add('Smart Phone',25000)">Add</button>
+</div>
+
+<div class="card">
+<h3>Hoodie</h3>
+<p>PKR 3500</p>
+<button onclick="add('Hoodie',3500)">Add</button>
+</div>
+
+<div class="card">
+<h3>Mobile Cover</h3>
+<p>PKR 500</p>
+<button onclick="add('Cover',500)">Add</button>
+</div>
+
+<div class="card">
+<h3>Subscription</h3>
+<p>PKR 1000</p>
+<button onclick="add('Subscription',1000)">Add</button>
+</div>
+
+</div>
+
+<div class="cart">
+<h3>🛒 Cart</h3>
+<ul id="list"></ul>
+<p>Total: PKR <span id="total">0</span></p>
+
+<button class="checkout" onclick="checkout()">Checkout</button>
+</div>
+
+<script>
+let cart=[];
+let total=0;
+
+function add(name,price){
+cart.push({name,price});
+total+=price;
+update();
+}
+
+function update(){
+let list=document.getElementById("list");
+list.innerHTML="";
+
+cart.forEach(i=>{
+let li=document.createElement("li");
+li.innerText=i.name+" - "+i.price;
+list.appendChild(li);
+});
+
+document.getElementById("total").innerText=total;
+}
+
+function checkout(){
+if(cart.length==0){
+alert("Cart empty!");
+return;
+}
+
+let msg="Order from NEXO STORE:%0A";
+
+cart.forEach(i=>{
+msg+=i.name+" - "+i.price+"%0A";
+});
+
+msg+="Total: "+total;
+
+let phone="923001234567"; // apna number yahan change karo
+
+window.open("https://wa.me/"+phone+"?text="+msg,"_blank");
+}
+</script>
+
+</body>
+</html>
